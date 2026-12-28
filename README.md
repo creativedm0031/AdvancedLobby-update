@@ -6,7 +6,7 @@ Uptake of the [AdvancedLobby](https://github.com/cyne79/AdvancedLobby) plugin fo
 * **Updated for Minecraft 1.17 – 26.3 by:** CreativeDM
 * **Server selector (BungeeCord/Velocity) by:** CodeNameJessica
 
-Current version: **2.2**
+Current version: **2.3**
 
 ## Supported versions
 
@@ -43,6 +43,14 @@ runtime in `crossversion/VCompat`, `VParticle` and `AdvancedLobby#getSound`.
 1. Bump `<version>` in `pom.xml`
 2. Merge to `main`
 3. GitHub Actions builds the jar and creates the release `v<version>` automatically if it does not exist yet (`.github/workflows/release.yml`)
+
+## Changes in 2.3
+
+* Live player counts in the teleporter: use `%online%` in the display name or lore of an item with `server:`
+  (settings: `inventories.teleporter.player_count`)
+* Automatic config update: settings that are new in an update are added to existing `config.yml`, `messages.yml`
+  and `sounds.yml` files, including their comments. A backup (`config-backup-before-v2.3.yml`) is created first.
+  On 1.17 – 1.18 the new settings use their default values without changing the file.
 
 ## Changes in 2.2
 
