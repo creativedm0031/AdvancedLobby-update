@@ -2,7 +2,7 @@
 
 ![AdvancedLobby](https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png)
 
-# AdvancedLobby × v2.1
+# AdvancedLobby × v2.2
 
 **Fully updated for Minecraft 1.17 – 26.3**
 
@@ -39,7 +39,7 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 ## » Features
 
 ### Hotbar items
-- Teleporter (customizable navigator menu)
+- Teleporter (customizable navigator menu) – teleport to locations or to other servers of your BungeeCord/Velocity network
 - Player hider (show all / show VIP / show none)
 - Cosmetics menu
 - Gadget slot
@@ -72,6 +72,10 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 - Supporting PlaceholderAPI
 
 ## » Changelog
+
+### 2.2
+- New: Server selector – teleporter items can send players to another server of your BungeeCord/Velocity network with `server: 'survival'` (thanks to **CodeNameJessica**!). On Velocity, set `bungee-plugin-message-channel = true`.
+- Fixed: two teleporter items with the same material triggered both destinations
 
 ### 2.1
 - Support for Minecraft **1.17 – 26.3** in a single jar
@@ -124,6 +128,7 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 
 - **cyne** – original author of AdvancedLobby
 - **CreativeDM** – update to Minecraft 1.17 – 26.3
+- **CodeNameJessica** – server selector for BungeeCord/Velocity
 
 ---
 

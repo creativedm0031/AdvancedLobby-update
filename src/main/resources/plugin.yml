@@ -1,6 +1,7 @@
 name: AdvancedLobby
 version: ${project.version}
 authors: [cyne, CreativeDM]
+contributors: [CodeNameJessica]
 description: 'Lobby plugin by cyne - updated for Minecraft 1.17 - 26.3 by CreativeDM'
 main: de.cyne.advancedlobby.AdvancedLobby
 api-version: '1.17'

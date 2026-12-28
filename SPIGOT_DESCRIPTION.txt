@@ -1,6 +1,6 @@
-[CENTER][IMG]https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png?v=2.1[/IMG]
+[CENTER][IMG]https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png?v=2.2[/IMG]
 
-[SIZE=6][B]AdvancedLobby × v2.1[/B][/SIZE]
+[SIZE=6][B]AdvancedLobby × v2.2[/B][/SIZE]
 [SIZE=4][COLOR=#818cf8]One jar for Minecraft 1.17 – 26.3[/COLOR][/SIZE]
 
 [B]Original plugin by cyne[/B] • [URL='https://www.spigotmc.org/resources/35799/']Original resource[/URL]
@@ -30,7 +30,7 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 
 [SIZE=5][B]» Features[/B][/SIZE]
 [B]Hotbar items[/B]
-• Teleporter (customizable navigator menu)
+• Teleporter (customizable navigator menu) – teleport to locations or to other servers of your BungeeCord/Velocity network
 • Player hider (show all / show VIP / show none)
 • Cosmetics menu
 • Gadget slot
@@ -63,6 +63,10 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 • Supporting PlaceholderAPI
 
 [SIZE=5][B]» Changelog[/B][/SIZE]
+[B]2.2[/B]
+• New: Server selector – teleporter items can send players to another server of your BungeeCord/Velocity network with server: 'survival' (thanks to [B]CodeNameJessica[/B]!). On Velocity, set bungee-plugin-message-channel = true.
+• Fixed: two teleporter items with the same material triggered both destinations
+
 [B]2.1[/B]
 • Support for Minecraft 1.17 – 26.3 in a single jar
 • Skull textures, item flags, max health and particles work on old and new versions
@@ -104,5 +108,6 @@ advancedlobby.chatcolor • Use color codes in chat
 [SIZE=5][B]» Credits[/B][/SIZE]
 • [B]cyne[/B] – original author of AdvancedLobby
 • [B]CreativeDM[/B] – update to Minecraft 1.17 – 26.3
+• [B]CodeNameJessica[/B] – server selector for BungeeCord/Velocity
 
 [CENTER][I]Found a bug? Please report it in the discussion tab or via PM – please do not use the review section for bug reports.[/I][/CENTER]
