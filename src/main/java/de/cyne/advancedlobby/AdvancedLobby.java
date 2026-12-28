@@ -4,6 +4,8 @@ import de.cyne.advancedlobby.commands.*;
 import de.cyne.advancedlobby.cosmetics.Cosmetics;
 import de.cyne.advancedlobby.listener.*;
 import de.cyne.advancedlobby.metrics.Metrics;
+import de.cyne.advancedlobby.misc.ConfigUpdater;
+import de.cyne.advancedlobby.misc.ServerPlayerCount;
 import de.cyne.advancedlobby.misc.ActionbarScheduler;
 import de.cyne.advancedlobby.misc.HiderType;
 import de.cyne.advancedlobby.misc.Updater;
@@ -98,6 +100,8 @@ public class AdvancedLobby extends JavaPlugin {
         this.registerCommands();
         this.registerListener();
         getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");
+        ServerPlayerCount.register();
+        ServerPlayerCount.start();
 
         Cosmetics.startBalloonTask();
 
@@ -107,7 +111,9 @@ public class AdvancedLobby extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        ServerPlayerCount.stop();
         getServer().getMessenger().unregisterOutgoingPluginChannel(this, "BungeeCord");
+        getServer().getMessenger().unregisterIncomingPluginChannel(this, "BungeeCord");
         for (Player players : Bukkit.getOnlinePlayers()) {
             if (Cosmetics.balloons.containsKey(players)) {
                 Cosmetics.balloons.get(players).remove();
@@ -211,9 +217,19 @@ public class AdvancedLobby extends JavaPlugin {
             AdvancedLobby.cfgL.load(AdvancedLobby.fileLocations);
             AdvancedLobby.cfgM.load(AdvancedLobby.fileMessages);
             AdvancedLobby.cfgS.load(AdvancedLobby.fileSounds);
+            updateConfigs();
         } catch (IOException | InvalidConfigurationException e) {
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Adds settings that are new in this plugin version to existing config files.
+     */
+    public static void updateConfigs() {
+        ConfigUpdater.update(getInstance(), "config.yml", file, cfg);
+        ConfigUpdater.update(getInstance(), "messages.yml", fileMessages, cfgM);
+        ConfigUpdater.update(getInstance(), "sounds.yml", fileSounds, cfgS);
     }
 
     public static void saveFile(File file, FileConfiguration cfg) {

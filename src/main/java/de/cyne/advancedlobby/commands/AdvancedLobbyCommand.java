@@ -1,6 +1,7 @@
 package de.cyne.advancedlobby.commands;
 
 import de.cyne.advancedlobby.AdvancedLobby;
+import de.cyne.advancedlobby.misc.ServerPlayerCount;
 import de.cyne.advancedlobby.locale.Locale;
 import de.cyne.advancedlobby.misc.LocationManager;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -185,6 +186,8 @@ public class AdvancedLobbyCommand implements CommandExecutor {
             AdvancedLobby.cfgM.load(AdvancedLobby.fileMessages);
             AdvancedLobby.cfgL.load(AdvancedLobby.fileLocations);
             AdvancedLobby.cfgS.load(AdvancedLobby.fileSounds);
+            AdvancedLobby.updateConfigs();
+            ServerPlayerCount.start();
 
             AdvancedLobby.actionbarMessages.clear();
             if (AdvancedLobby.cfg.getBoolean("actionbar.enabled")) {

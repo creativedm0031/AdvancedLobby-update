@@ -1,7 +1,7 @@
 #
 #  ____ ___  _  _ ____ _  _ ____ ____ ___  _    ____ ___  ___  _   _
 #  |__| |  \ |  | |__| |\ | |    |___ |  \ |    |  | |__] |__]  \_/
-#  |  | |__/  \/  |  | | \| |___ |___ |__/ |___ |__| |__] |__]   |    v2.1 by cyne
+#  |  | |__/  \/  |  | | \| |___ |___ |__/ |___ |__| |__] |__]   |    v2.3 by cyne
 #                                                                    updated for 1.17 - 26.3 by CreativeDM
 #
 #   In many sections you can use placeholders. Either by the plugin itself or PlaceholderAPI (if installed).
@@ -190,6 +190,14 @@ inventories:
   teleporter:
     title: '&bTeleporter'
     rows: 5
+    #Live player counts of BungeeCord/Velocity servers (items with "server: ..."):
+    #use %online% in the displayname or lore of an item, e.g. ' &8» &a%online% &7players online'
+    player_count:
+      enabled: true
+      #Seconds between updates
+      update_interval: 5
+      #Shown while the count is not known yet (e.g. server offline or not in the network)
+      unknown: '?'
     #To add new items to the teleporter use the following template:
     #
     #example:
@@ -204,6 +212,7 @@ inventories:
     #  # OR use server: 'survival' to send the player to another server of your
     #  # BungeeCord/Velocity network (Velocity: set bungee-plugin-message-channel = true).
     #  # Do not specify both location and server for the same item.
+    #  # With server: you can show the live player count with %online%.
     items:
       spawn:
         material: MAGMA_CREAM

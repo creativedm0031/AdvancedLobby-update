@@ -4,6 +4,7 @@ import de.cyne.advancedlobby.AdvancedLobby;
 import de.cyne.advancedlobby.crossversion.VCompat;
 import de.cyne.advancedlobby.crossversion.VMaterial;
 import de.cyne.advancedlobby.itembuilder.ItemBuilder;
+import de.cyne.advancedlobby.misc.ServerPlayerCount;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -11,6 +12,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Inventories {
 
@@ -38,24 +42,45 @@ public class Inventories {
     private static Inventory getCompassInventory() {
         Inventory inventory = Bukkit.createInventory(null, AdvancedLobby.getInt("inventories.teleporter.rows") * 9,
                 AdvancedLobby.getString("inventories.teleporter.title"));
+        fillCompassInventory(inventory);
+        return inventory;
+    }
 
+    private static void fillCompassInventory(Inventory inventory) {
         for (String item : AdvancedLobby.cfg.getConfigurationSection("inventories.teleporter.items").getKeys(false)) {
-            Material material = Material
-                    .getMaterial(AdvancedLobby.cfg.getString("inventories.teleporter.items." + item + ".material"));
+            String path = "inventories.teleporter.items." + item;
+            Material material = Material.getMaterial(AdvancedLobby.cfg.getString(path + ".material"));
+            String online = ServerPlayerCount.get(AdvancedLobby.cfg.getString(path + ".server"));
             String displayName = ChatColor.translateAlternateColorCodes('&',
-                    AdvancedLobby.cfg.getString("inventories.teleporter.items." + item + ".displayname"));
-            int subid = AdvancedLobby.cfg.getInt("inventories.teleporter.items." + item + ".subid");
-            int slot = AdvancedLobby.cfg.getInt("inventories.teleporter.items." + item + ".slot");
+                    AdvancedLobby.cfg.getString(path + ".displayname").replace(ServerPlayerCount.PLACEHOLDER, online));
+            int subid = AdvancedLobby.cfg.getInt(path + ".subid");
+            int slot = AdvancedLobby.cfg.getInt(path + ".slot");
 
-            ItemStack itemStack = new ItemBuilder(material, 1, (short) subid).setDisplayName(displayName).setLore(AdvancedLobby.cfg.getStringList("inventories.teleporter.items." + item + ".lore"));
+            List<String> lore = new ArrayList<>();
+            for (String line : AdvancedLobby.cfg.getStringList(path + ".lore")) {
+                lore.add(line.replace(ServerPlayerCount.PLACEHOLDER, online));
+            }
+
+            ItemStack itemStack = new ItemBuilder(material, 1, (short) subid).setDisplayName(displayName).setLore(lore);
 
             inventory.setItem(slot, itemStack);
         }
-        return inventory;
     }
 
     public static void openCompassInventory(Player player) {
         player.openInventory(getCompassInventory());
+    }
+
+    /**
+     * Updates the %online% player counts in every teleporter that is currently open.
+     */
+    public static void refreshOpenCompassInventories() {
+        String title = AdvancedLobby.getString("inventories.teleporter.title");
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (player.getOpenInventory().getTitle().equals(title)) {
+                fillCompassInventory(player.getOpenInventory().getTopInventory());
+            }
+        }
     }
 
     public static void openCosmetics(Player p) {
