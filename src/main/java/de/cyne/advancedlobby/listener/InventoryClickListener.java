@@ -48,9 +48,9 @@ public class InventoryClickListener implements Listener {
                         if (e.getSlot() != configuredSlot) continue;
                         Material material = AdvancedLobby.getMaterial(path + ".material");
                         ItemStack clicked = e.getCurrentItem();
-                        if (clicked.getType() != material || !clicked.hasItemMeta() || !clicked.getItemMeta().hasDisplayName()) return;
-                        String expectedName = ChatColor.translateAlternateColorCodes('&', AdvancedLobby.cfg.getString(path + ".displayname", ""));
-                        if (!clicked.getItemMeta().getDisplayName().equals(expectedName)) return;
+                        // The slot identifies the item; the display name is not compared because servers may
+                        // store colour codes differently, which would make the item unclickable.
+                        if (clicked.getType() != material) return;
 
                         String server = AdvancedLobby.cfg.getString(path + ".server", "").trim();
                         String localName = AdvancedLobby.cfg.getString(path + ".location", "").trim();
@@ -61,7 +61,7 @@ public class InventoryClickListener implements Listener {
                                 return;
                             }
                             // A server name is a configured Velocity/Bungee backend identifier, not a command.
-                            if (!server.matches("[a-zA-Z0-9_-]{1,64}")) {
+                            if (!server.matches("[a-zA-Z0-9_.-]{1,64}")) {
                                 AdvancedLobby.getInstance().getLogger().warning("Invalid proxy server name on teleporter item '" + item + "': " + server);
                                 p.sendMessage(ChatColor.RED + "This destination is misconfigured. Please contact staff.");
                                 return;

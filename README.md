@@ -4,8 +4,9 @@ Uptake of the [AdvancedLobby](https://github.com/cyne79/AdvancedLobby) plugin fo
 
 * **Original author:** cyne ([cyne79/AdvancedLobby](https://github.com/cyne79/AdvancedLobby))
 * **Updated for Minecraft 1.17 – 26.3 by:** CreativeDM
+* **Server selector (BungeeCord/Velocity) by:** CodeNameJessica
 
-Current version: **2.1**
+Current version: **2.2**
 
 ## Supported versions
 
@@ -42,6 +43,12 @@ runtime in `crossversion/VCompat`, `VParticle` and `AdvancedLobby#getSound`.
 1. Bump `<version>` in `pom.xml`
 2. Merge to `main`
 3. GitHub Actions builds the jar and creates the release `v<version>` automatically if it does not exist yet (`.github/workflows/release.yml`)
+
+## Changes in 2.2
+
+* New teleporter option `server: '<name>'`: sends the player to another server of the BungeeCord/Velocity network
+  (contributed by CodeNameJessica). On Velocity, `bungee-plugin-message-channel` must be `true`.
+* Teleporter items are identified by their slot, so two items with the same material no longer trigger both destinations
 
 ## Changes in 2.1
 

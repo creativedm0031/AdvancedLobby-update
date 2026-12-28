@@ -201,7 +201,8 @@ inventories:
     #  - ' &8» &7Click to teleport'
     #  slot: 13
     #  location: 'example'
-    #  # OR use server: 'survival' to connect via a Velocity/Bungee proxy.
+    #  # OR use server: 'survival' to send the player to another server of your
+    #  # BungeeCord/Velocity network (Velocity: set bungee-plugin-message-channel = true).
     #  # Do not specify both location and server for the same item.
     items:
       spawn:
