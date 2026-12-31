@@ -1,6 +1,6 @@
-[CENTER][IMG]https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png?v=2.3[/IMG]
+[CENTER][IMG]https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png?v=2.3.1[/IMG]
 
-[SIZE=6][B]AdvancedLobby × v2.3[/B][/SIZE]
+[SIZE=6][B]AdvancedLobby × v2.3.1[/B][/SIZE]
 [SIZE=4][COLOR=#818cf8]One jar for Minecraft 1.17 – 26.3[/COLOR][/SIZE]
 
 [B]Original plugin by cyne[/B] • [URL='https://www.spigotmc.org/resources/35799/']Original resource[/URL]
@@ -64,6 +64,10 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 • Supporting PlaceholderAPI
 
 [SIZE=5][B]» Changelog[/B][/SIZE]
+[B]2.3.1[/B]
+• The update check now looks for updates of this resource (instead of the original plugin) and links to it
+• Update check: version strings like "v2.3" are recognized correctly
+
 [B]2.3[/B]
 • New: Live player counts in the teleporter – use %online% in the display name or lore of an item with server:
 • New: Automatic config update – new settings are added to your existing configs (with their comments and a backup). Your own settings and items stay untouched.

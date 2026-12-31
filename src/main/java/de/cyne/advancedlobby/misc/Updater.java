@@ -48,15 +48,23 @@ public class Updater {
         this.setUpdateResult(UpdateResult.NO_UPDATE);
     }
 
-    private static int compare(String a, String b) {
-        String[] pa = a.split("[^0-9]+");
-        String[] pb = b.split("[^0-9]+");
+    /**
+     * Compares only the leading version number, e.g. "v2.3 (1.17-26.3)" -> 2.3.
+     */
+    static int compare(String a, String b) {
+        String[] pa = versionNumber(a);
+        String[] pb = versionNumber(b);
         for (int i = 0; i < Math.max(pa.length, pb.length); i++) {
-            long x = i < pa.length && !pa[i].isEmpty() ? Long.parseLong(pa[i]) : 0;
-            long y = i < pb.length && !pb[i].isEmpty() ? Long.parseLong(pb[i]) : 0;
+            long x = i < pa.length ? Long.parseLong(pa[i]) : 0;
+            long y = i < pb.length ? Long.parseLong(pb[i]) : 0;
             if (x != y) return Long.compare(x, y);
         }
         return 0;
+    }
+
+    private static String[] versionNumber(String version) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{1,9}(?:\\.\\d{1,9})*)").matcher(version);
+        return m.find() ? m.group(1).split("\\.") : new String[0];
     }
 
     public void run() {

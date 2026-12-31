@@ -76,7 +76,7 @@ public class AdvancedLobby extends JavaPlugin {
             placeholderApi = true;
         }
 
-        updater = new Updater(35799);
+        updater = new Updater(140432);
         Bukkit.getScheduler().runTaskTimerAsynchronously(AdvancedLobby.getInstance(), () -> {
             updater.run();
         }, 0L, 20L * 60 * 60 * 24); //once a day

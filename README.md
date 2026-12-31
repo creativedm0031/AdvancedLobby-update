@@ -6,7 +6,7 @@ Uptake of the [AdvancedLobby](https://github.com/cyne79/AdvancedLobby) plugin fo
 * **Updated for Minecraft 1.17 – 26.3 by:** CreativeDM
 * **Server selector (BungeeCord/Velocity) by:** CodeNameJessica
 
-Current version: **2.3**
+Current version: **2.3.1**
 
 ## Supported versions
 
@@ -43,6 +43,11 @@ runtime in `crossversion/VCompat`, `VParticle` and `AdvancedLobby#getSound`.
 1. Bump `<version>` in `pom.xml`
 2. Merge to `main`
 3. GitHub Actions builds the jar and creates the release `v<version>` automatically if it does not exist yet (`.github/workflows/release.yml`)
+
+## Changes in 2.3.1
+
+* The update check now looks for updates of this resource (instead of the original plugin) and links to it
+* Update check: version strings like "v2.3" are recognized correctly
 
 ## Changes in 2.3
 
