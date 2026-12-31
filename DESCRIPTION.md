@@ -2,7 +2,7 @@
 
 ![AdvancedLobby](https://raw.githubusercontent.com/creativedm0031/AdvancedLobby-update/refs/heads/main/branding/banner.png)
 
-# AdvancedLobby × v2.3
+# AdvancedLobby × v2.3.1
 
 **Fully updated for Minecraft 1.17 – 26.3**
 
@@ -73,6 +73,10 @@ Currently, there are no ranks and no scoreboard implemented into the lobby plugi
 - Supporting PlaceholderAPI
 
 ## » Changelog
+
+### 2.3.1
+- The update check now looks for updates of this resource (instead of the original plugin) and links to it
+- Update check: version strings like "v2.3" are recognized correctly
 
 ### 2.3
 - New: Live player counts in the teleporter – use `%online%` in the display name or lore of an item with `server:`

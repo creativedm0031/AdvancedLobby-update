@@ -216,7 +216,7 @@ public class PlayerJoinListener implements Listener {
                 TextComponent extra = new TextComponent("§8*§aclick§8*");
 
                 extra.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder("§8» §7Redirect to §bhttps://spigotmc.org/").create()));
-                extra.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://spigotmc.org/resources/35799/"));
+                extra.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://www.spigotmc.org/resources/140432/"));
 
                 message.addExtra(extra);
 
